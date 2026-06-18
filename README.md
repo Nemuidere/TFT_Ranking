@@ -2,90 +2,65 @@
 
 ![Image](preview.png)
 
-Lekka aplikacja do śledzenia rankingów graczy TFT.\
-Automatycznie pobiera dane z profili, aktualizuje je co 15 minut i
-wyświetla w lokalnym panelu webowym z dynamiczną tabelą.
+A lightweight app for tracking TFT player rankings.\
+Automatically fetches data from player profiles, updates every 15 minutes and
+displays it in a local web panel with a dynamic table.
 
-## Funkcje
-
--   Automatyczne scrapowanie profili z *profiles.txt*
--   Wyświetlanie danych w eleganckim dashboardzie Flask
--   Aktualizacja statystyk w tle
--   Obsługa Chrome (Selenium + WebDriver Manager)
-
-## Wymagania
-
+> I created this project out of the need to quickly compare stats within my friend group — might add support for tracking other games beyond TFT in the future.
+ 
+## Features
+-   Automatic profile scraping from *profiles.txt*
+-   Data display in a clean Flask dashboard
+-   Background stat updates
+-   Chrome support (Selenium + WebDriver Manager)
+## Requirements
 -   Python 3.10+
--   Google Chrome (pliki instalacyjne w repo)
--   System Linux lub Windows
-
-## Instalacja
-
-### 1. Zainstaluj Google Chrome (Linux .deb)
-
+-   Google Chrome (installers included in the repo)
+-   Linux or Windows
+## Installation
+### 1. Install Google Chrome (Linux .deb)
 ``` bash
 sudo dpkg -i google-chrome-stable_current_amd64.deb
 sudo apt --fix-broken install
 ```
-
-Windows: pobierz i zainstaluj Chrome ręcznie z oficjalnej strony.
-
+Windows: download and install Chrome manually from the official website.
+ 
 ------------------------------------------------------------------------
-
-### 2. Utwórz i aktywuj środowisko wirtualne
-
+### 2. Create and activate a virtual environment
 Linux:
-
 ``` bash
 python3 -m venv venv
 source venv/bin/activate
 ```
-
 Windows:
-
 ``` bash
 python -m venv venv
 venv\Scripts\activate
 ```
-
 ------------------------------------------------------------------------
-
-### 3. Zainstaluj wymagania
-
+### 3. Install dependencies
 ``` bash
 pip install -r requirements.txt
 ```
-
 ------------------------------------------------------------------------
-
-### 4. Dodaj profile do śledzenia
-
-W pliku **profiles.txt** dodaj linki do profili TFT --- po jednym w
-linii.
-
-Przykład:
-
+### 4. Add profiles to track
+In **profiles.txt**, add links to TFT profiles — one per line.
+ 
+Example:
     https://tactics.tools/player/EUNE/Hexen
     https://tactics.tools/player/EUW/BestTFTPlayer
-
+ 
 ------------------------------------------------------------------------
-
-### 5. Uruchom aplikację
-
+### 5. Run the app
 ``` bash
 python main.py
 ```
-
-Dashboard pojawi się pod:
-
+The dashboard will be available at:
     http://127.0.0.1:5000
-
-Automatyczna aktualizacja co 15 minut.
-
+Auto-updates every 15 minutes.
+ 
 ------------------------------------------------------------------------
-
-## Struktura repo
-
+## Repo structure
     TFT_Ranking/
     ├── README.md
     ├── google-chrome-stable_current_amd64.deb
@@ -93,4 +68,3 @@ Automatyczna aktualizacja co 15 minut.
     ├── profiles.txt
     ├── requirements.txt
     └── venv/
-
